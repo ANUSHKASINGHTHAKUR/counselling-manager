@@ -1,0 +1,483 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    /* Dark theme: near-black background and light text */
+    @apply bg-black text-gray-100;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-200;
+  }
+  
+  .btn-primary {
+    /* Dark primary: subtle dark button with primary accent on focus */
+    @apply btn bg-gray-800 text-gray-100 hover:bg-gray-700 focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-700 text-gray-100 hover:bg-gray-600 focus:ring-secondary-500;
+  }
+  
+  .btn-success {
+    @apply btn bg-success-600 text-white hover:bg-success-700 focus:ring-success-500;
+  }
+  
+  .btn-warning {
+    @apply btn bg-warning-600 text-white hover:bg-warning-700 focus:ring-warning-500;
+  }
+  
+  .btn-error {
+    @apply btn bg-error-600 text-white hover:bg-error-700 focus:ring-error-500;
+  }
+  
+  .btn-outline {
+    @apply btn border-gray-700 text-gray-200 bg-gray-800 hover:bg-gray-700 focus:ring-primary-500;
+  }
+  
+  .input {
+    /* dark input */
+    @apply block w-full px-3 py-2 border border-gray-700 rounded-md shadow-sm bg-gray-800 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm;
+  }
+  
+  .input-error {
+    @apply input border-error-600 focus:ring-error-500 focus:border-error-500;
+  }
+  
+  .card {
+    /* blue card for boxed content */
+    @apply bg-blue-900 overflow-hidden shadow-sm rounded-lg border border-blue-800 text-gray-100;
+  }
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-800 bg-gray-900;
+  }
+  
+  .card-body {
+    @apply px-6 py-4;
+  }
+  
+  .form-group {
+    @apply space-y-1;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-200;
+  }
+  
+  .form-error {
+    @apply text-sm text-error-400;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply badge bg-success-100 text-success-800;
+  }
+  
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-800;
+  }
+  
+  .badge-error {
+    @apply badge bg-error-100 text-error-800;
+  }
+  
+  .badge-info {
+    @apply badge bg-primary-800 text-primary-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+}
+
+@layer components {
+  .site-header {
+    @apply bg-gray-900 border-b border-gray-800 shadow-sm;
+  }
+
+  .site-footer {
+    @apply bg-black text-gray-300 py-8;
+  }
+
+  .card-plain {
+    /* blue plain card variant */
+    @apply bg-blue-800 rounded-2xl shadow-md p-6 border border-blue-700 text-gray-100;
+  }
+
+  /* High-specificity rules: keep card classes blue even if generic bg-* maps to black */
+  .card,
+  .card-plain,
+  [class*="card"],
+  .card * {
+    background-color: #06202a !important;
+    color: #f8fafc !important;
+    border-color: #08313a !important;
+  }
+
+  /* Final overrides: force global background to pure black and remap any remaining white/gray utilities to black
+     These come last and use !important to override compiled Tailwind utilities if necessary. */
+  html, body, #root, #app, .App, main, .site, .site-root {
+    background-color: #000 !important;
+    color: #f8fafc !important;
+  }
+
+  /* Force common utility classes to black (extra selectors to increase specificity) */
+  .bg-white,
+  .bg-white *,
+  [class*=" bg-white"],
+  [class^="bg-white"],
+  [class$="bg-white"],
+  [class*="bg-gray-50"],
+  .bg-gray-50,
+  .bg-gray-100,
+  .bg-gray-200,
+  .bg-neutral-50,
+  .bg-slate-50 {
+    background-color: #000 !important;
+    color: #f8fafc !important;
+  }
+
+  /* Cover elements that may use inline-like utility groups */
+  [class*="bg-white/"] {
+    background-color: rgba(0,0,0,0.98) !important;
+  }
+
+  [class*="bg-gray-"] {
+    background-color: #000 !important;
+  }
+
+  /* Ensure hover variants that include white map to black on hover as well */
+  [class*="hover:bg-white"]:hover,
+  [class*="hover:bg-gray-50"]:hover {
+    background-color: #000 !important;
+  }
+
+}
+
+@layer utilities {
+  .focus-ring:focus {
+    @apply outline-none ring-2 ring-offset-2 ring-primary-500;
+  }
+
+  .sr-only-vis:not(:focus):not(:active) {
+    @apply sr-only;
+  }
+}
+
+/* Dark-mode overrides for commonly used light utility classes
+   These override Tailwind utility classes used throughout the app so
+   the existing markup becomes dark-themed without changing every file. */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100 {
+  /* Non-box backgrounds should be black by default; boxes use .card/.card-plain */
+  background-color: #000 !important;
+  color: #f8fafc !important;
+}
+
+.text-gray-900,
+.text-gray-800,
+.text-gray-700 {
+  color: #f8fafc !important;
+}
+
+.text-gray-600,
+.text-gray-500 {
+  color: #9ca3af !important;
+}
+
+.border-gray-200,
+.border-gray-100 {
+  border-color: #1f2937 !important;
+}
+
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200 {
+  background-color: #000 !important;
+}
+
+.bg-blue-600,
+.bg-primary-600 {
+  background-color: #111827 !important;
+}
+
+.hover\:bg-gray-50:hover,
+.hover\:bg-white:hover {
+  background-color: #111827 !important;
+}
+
+.shadow-sm {
+  /* reduce contrast of shadows in dark mode */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.6) !important;
+}
+
+.bg-gray-900 {
+  background-color: #000 !important;
+}
+
+.bg-gray-800 {
+  background-color: #051827 !important;
+}
+
+/* Additional comprehensive dark overrides: map more common light utilities to dark equivalents
+   This helps make the entire UI black/dark without changing every component file. */
+
+/* Backgrounds */
+.bg-white,
+.bg-neutral-50,
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200,
+.bg-slate-50,
+.bg-slate-100 {
+  background-color: #000 !important; /* keep non-box areas black */
+}
+
+/* Text colors */
+.text-black,
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.text-white {
+  color: #f3f4f6 !important;
+}
+
+/* Muted text */
+.text-gray-600,
+.text-gray-500,
+.text-slate-500 {
+  color: #9ca3af !important;
+}
+
+/* Borders */
+.border-white,
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-slate-200 {
+  border-color: #1f2937 !important;
+}
+
+/* Placeholders */
+.placeholder-gray-400,
+.placeholder-gray-300,
+::placeholder {
+  color: #9ca3af !important;
+  opacity: 1;
+}
+
+/* Hover/active variants often emitted as escaped utilities */
+.hover\:bg-white:hover,
+.hover\:bg-gray-50:hover,
+.active\:bg-white:active {
+  background-color: #0b0b0b !important;
+}
+
+/* Shadow adjustments for dark mode */
+.shadow,
+.shadow-md,
+.shadow-lg {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.7) !important;
+}
+
+/* Tables */
+table thead th,
+table thead tr {
+  background-color: #0b0b0b !important;
+  color: #f8fafc !important;
+  border-color: #111827 !important;
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: #071024 !important; /* subtle striping */
+}
+
+/* Modals, overlays and dropdowns */
+.modal,
+.dialog,
+.overlay,
+.dropdown,
+.popover {
+  background-color: #000 !important;
+  color: #f8fafc !important;
+}
+
+/* SVG / Icon colors */
+svg,
+.icon,
+.lucide {
+  color: #e6eef8 !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* Ensure forms and selects render dark */
+select,
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+  background-color: #0f1724 !important;
+  color: #f8fafc !important;
+  border-color: #1f2937 !important;
+}
+
+/* Make links visible on dark */
+a,
+.link {
+  color: #60a5fa !important; /* Tailwind blue-400 */
+}
+
+/* Keep focus rings readable */
+.ring-1,
+.ring,
+.focus\:ring-2:focus {
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.12) !important;
+}
+
+/* Broad attribute based selectors to catch opacity variants and slash-variants like bg-white/10 */
+[class*="bg-white/"] {
+  background-color: rgba(0,0,0,0.95) !important; /* near-black for non-box opacity variants */
+}
+
+[class*="bg-gray-50/"] {
+  background-color: rgba(0,0,0,0.95) !important;
+}
+
+[class*="bg-gray-100/"] {
+  background-color: rgba(0,0,0,0.95) !important;
+}
+
+/* Catch classes that include the utility name as part of a larger class list */
+[class*="bg-white"] {
+  background-color: #000 !important;
+}
+
+[class*="bg-gray-50"] {
+  background-color: #000 !important;
+}
+
+[class*="bg-gray-100"] {
+  background-color: #000 !important;
+}
+
+[class*="text-gray-900"] {
+  color: #f8fafc !important;
+}
+
+[class*="text-gray-800"] {
+  color: #f8fafc !important;
+}
+
+[class*="border-gray-200"] {
+  border-color: #1f2937 !important;
+}
+
+/* Also ensure utility groups like "hover:bg-gray-50" in class attributes are caught */
+[class*="hover:bg-gray-50"]:hover,
+[class*="hover:bg-white"]:hover {
+  background-color: #0b0b0b !important;
+}
+
+/* Color family overrides for alerts, badges and subtle backgrounds */
+/* Yellow (warnings) */
+.bg-yellow-50,
+.bg-yellow-100,
+.bg-yellow-200,
+.text-yellow-800,
+.text-yellow-700,
+.border-yellow-200 {
+  background-color: #241b00 !important;
+  color: #facc15 !important;
+  border-color: #3f3d2b !important;
+}
+
+/* Green (success) */
+.bg-green-50,
+.bg-green-100,
+.bg-green-200,
+.text-green-800,
+.text-green-700,
+.border-green-200 {
+  background-color: #071812 !important;
+  color: #34d399 !important;
+  border-color: #083028 !important;
+}
+
+/* Blue (info) */
+.bg-blue-50,
+.bg-blue-100,
+.bg-blue-200,
+.text-blue-800,
+.text-blue-700,
+.border-blue-200,
+.bg-primary-50,
+.bg-primary-100 {
+  background-color: #06202a !important; /* map to deep blue box */
+  color: #93c5fd !important; /* lighter blue text where used */
+  border-color: #08313a !important;
+}
+
+/* Ensure neutral light blues used for subtle panels map to a slightly lighter blue */
+.bg-blue-50,
+.bg-primary-50 {
+  background-color: #08313a !important;
+}
+
+/* Red (errors) */
+.bg-red-50,
+.bg-red-100,
+.bg-red-200,
+.text-red-800,
+.text-red-700,
+.border-red-200 {
+  background-color: #2a0b0b !important;
+  color: #f87171 !important;
+  border-color: #3a1b1b !important;
+}
+
+/* Emerald / success alt */
+.bg-emerald-50,
+.bg-emerald-100,
+.bg-emerald-200,
+.text-emerald-800,
+.border-emerald-200 {
+  background-color: #071815 !important;
+  color: #34d399 !important;
+  border-color: #083028 !important;
+}
+
+
+

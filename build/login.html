@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="Student Counselling Login page for secure access to online counselling services"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Login | Student Counselling</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Student Counselling</a>
+        <nav class="nav">
+          <a href="index.html#services">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#help">Help</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="signup.html" class="btn btn-secondary">Sign Up</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section login-section">
+        <div class="container login-grid">
+          <div class="login-panel">
+            <span class="eyebrow">Welcome back</span>
+            <h1>Sign in to your counselling account</h1>
+            <p>
+              Access your counselling dashboard, review guidance resources, and stay connected with your advisor.
+            </p>
+            <form class="login-form" action="#" method="post">
+              <label class="form-label" for="email">Email</label>
+              <input class="input" type="email" id="email" name="email" placeholder="you@example.com" required />
+
+              <label class="form-label" for="password">Password</label>
+              <input class="input" type="password" id="password" name="password" placeholder="Enter your password" required />
+
+              <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <p class="small-text">
+              New here? <a href="signup.html">Create an account</a> to start receiving counselling support.
+            </p>
+          </div>
+          <div class="login-aside">
+            <div class="card feature-card">
+              <h2>Why sign in?</h2>
+              <ul class="feature-list">
+                <li>Save your progress</li>
+                <li>Manage resources in one place</li>
+                <li>Request counseling sessions</li>
+              </ul>
+            </div>
+            <div class="card feature-card">
+              <h2>Need help?</h2>
+              <p>
+                Contact our support team if you have trouble signing in or need help with your account.
+              </p>
+              <a class="btn btn-secondary" href="mailto:info@studentcounselling.com">Contact Support</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Student Counselling. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
